@@ -1,0 +1,16 @@
+# Python environment
+.venv/
+
+# Environment variables and API keys
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Streamlit cache
+.streamlit/
+
+# OS files
+.DS_Store
+Thumbs.db
