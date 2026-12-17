@@ -13,23 +13,23 @@ st.set_page_config(
 )
 
 st.title("AI Task Planner")
-st.write("Apna goal batayein. AI aapke liye step-by-step task plan banayega.")
+st.write("Input your goal. AI will create a step-by-step plan for you.")
 
 api_key = os.getenv("GOOGLE_API_KEY")
 
 if not api_key:
-    st.error("GOOGLE_API_KEY .env file mein nahi mili.")
+    st.error("Google API key missing. Please set the GOOGLE_API_KEY environment variable.")
     st.stop()
 
 client = genai.Client(api_key=api_key)
 
 goal = st.text_area(
-    "Aap kya achieve karna chahte hain?",
-    placeholder="Example: 10 days mein Python basics seekhna hai",
+    "what do you want to achieve?",
+    placeholder="Example: Learn Python programming in 30 days",
 )
 
 available_time = st.number_input(
-    "Har din kitna time available hai? (hours)",
+    "Available time per day (in hours)",
     min_value=0.5,
     max_value=24.0,
     value=2.0,
@@ -42,13 +42,13 @@ deadline = st.text_input(
 )
 
 difficulty = st.selectbox(
-    "Aapka current level",
+    "your current level",
     ["Beginner", "Intermediate", "Advanced"],
 )
 
 if st.button("Create My Plan", type="primary"):
     if not goal.strip():
-        st.warning("Pehle apna goal enter karein.")
+        st.warning("Please enter a goal to proceed.")
         st.stop()
 
     prompt = f"""
@@ -78,15 +78,15 @@ Rules:
 - Clearly mention the expected result after each phase.
 """
 
-    with st.spinner("AI plan bana raha hai..."):
+    with st.spinner("Generating your task plan..."):
         try:
             response = client.models.generate_content(
-                model="gemini-4-hydrogen",
+                model="gemini-3.5-flash-lite",
                 contents=prompt,
             )
 
-            st.success("Aapka task plan ready hai!")
+            st.success("Task plan generated successfully!")
             st.markdown(response.text)
 
         except Exception as error:
-            st.error(f"Plan generate nahi ho saka: {error}")
+            st.error(f"Error generating task plan: {error}")
